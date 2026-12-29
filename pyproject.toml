@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mp2null"
+version = "1!0.0.1798514002"
+description = "convert messagepacked stdin to null terminated stdout"
+authors = [
+    { name = "Justin Keogh", email = "github.com@v6y.net" },
+]
+dependencies = [
+    "click",
+    "clicktool @ git+https://github.com/jakeogh/clicktool",
+    "epprint @ git+https://github.com/jakeogh/epprint",
+    "eprint @ git+https://github.com/jakeogh/eprint",
+    "unmp @ git+https://github.com/jakeogh/unmp",
+]
+license = "ISC"
+requires-python = ">=3.12"
+
+[project.urls]
+Homepage = "https://github.com/jakeogh/mp2null"
+
+[project.scripts]
+mp2null = "mp2null.mp2null:cli"
+
+[tool.setuptools]
+packages = ["mp2null"]
+include-package-data = true
+zip-safe = false
+
+[tool.setuptools.package-data]
+mp2null = [
+    "py.typed",
+]
